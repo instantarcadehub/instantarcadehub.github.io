@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Arcade Hub - Page 17 | Play Free HTML5 Games</title>
+  <meta name="description" content="Play Free Arcade Games Online">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: rgba(22, 28, 45, 0.7);
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, 0.4);
+      --text-white: #ffffff;
+      --text-gray: #a0aec0;
+      --neon-green: #00f2fe;
+      --neon-pink: #ff007f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at top, #1a1b36 0%, var(--bg-dark) 70%);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Navbar Styles */
+    .top-navbar {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .top-nav-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--text-gray) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top-nav-logo span {
+      -webkit-text-fill-color: initial;
+    }
+
+    .top-nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-nav-item {
+      color: var(--text-gray);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .top-nav-item:hover, .top-nav-item.active {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Dropdown Styles */
+    .top-nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .top-nav-dropdown-btn {
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .top-nav-dropdown-btn:hover, .top-nav-dropdown.active .top-nav-dropdown-btn {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .top-nav-dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background: #111519;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 180px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      z-index: 1010;
+      padding: 8px 0;
+      margin-top: 5px;
+    }
+
+    .top-nav-dropdown-content a {
+      color: var(--text-gray);
+      padding: 10px 20px;
+      text-decoration: none;
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .top-nav-dropdown-content a:hover, .top-nav-dropdown-content a.active {
+      color: var(--text-white);
+      background: var(--accent);
+    }
+
+    .top-nav-dropdown:hover .top-nav-dropdown-content {
+      display: block;
+    }
+
+    /* Toggle button for Mobile */
+    .top-nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1020;
+    }
+
+    .top-nav-toggle .toggle-bar {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      padding: 15px 20px 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    header::after {
+      display: none;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--text-gray) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Categories Navigation inside Footer */
+    .categories-nav {
+      padding: 15px 0;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .categories-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .category-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .category-link:hover, .category-link.active {
+      color: var(--text-white);
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 16px;
+      box-shadow: 0 0 40px var(--accent-glow);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .thumbnail-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      overflow: hidden;
+      background: #000;
+    }
+
+    .thumbnail-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .thumbnail-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+
+    .card-description {
+      font-size: 0.95rem;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex-grow: 1;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-gray);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .play-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: var(--text-white);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(108, 92, 231, 0.2);
+    }
+
+    .play-btn:hover {
+      background: #7d6ef9;
+      box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      padding: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .page-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-gray);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .page-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-white);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .page-link.active {
+      background: var(--accent);
+      color: var(--text-white);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+    }
+
+    .page-link.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .page-arrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--text-gray);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .top-nav-toggle {
+        display: flex;
+      }
+
+      .top-nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 250px;
+        height: calc(100vh - 70px);
+        background: #0b0f19;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 30px 20px;
+        gap: 10px;
+        transition: right 0.3s ease;
+        z-index: 999;
+      }
+
+      .top-nav-menu.open {
+        right: 0;
+      }
+
+      .top-nav-item, .top-nav-dropdown-btn {
+        width: 100%;
+        text-align: left;
+        padding: 12px 15px;
+      }
+
+      .top-nav-dropdown-content {
+        position: static;
+        display: block;
+        background: rgba(255, 255, 255, 0.02);
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        margin-top: 0;
+        padding-left: 15px;
+      }
+
+      .top-nav-toggle.active .toggle-bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .top-nav-toggle.active .toggle-bar:nth-child(2) {
+        opacity: 0;
+      }
+      .top-nav-toggle.active .toggle-bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+      .subtitle {
+        font-size: 0.8rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <nav class="top-navbar">
+    <div class="top-nav-container">
+      <a href="index.html" class="top-nav-logo">
+        <span>🎮</span> Instant Arcade Hub
+      </a>
+
+      <button class="top-nav-toggle" id="topNavToggle" aria-label="Toggle menu">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+      <div class="top-nav-menu" id="topNavMenu">
+        <a href="index.html" class="top-nav-item active">Home</a>
+        <a href="category-casual.html" class="top-nav-item ">Casual</a>
+        <a href="category-puzzle.html" class="top-nav-item ">Puzzle</a>
+        <a href="category-simulation.html" class="top-nav-item ">Simulation</a>
+        <a href="category-adventure.html" class="top-nav-item ">Adventure</a>
+        <a href="category-shooter.html" class="top-nav-item ">Shooter</a>
+        <a href="category-agility.html" class="top-nav-item ">Agility</a>
+        <div class="top-nav-dropdown ">
+          <button class="top-nav-dropdown-btn">More ▾</button>
+          <div class="top-nav-dropdown-content">
+            <a href="category-racing-driving.html" class="">Racing & Driving</a>
+            <a href="category-strategy.html" class="">Strategy</a>
+            <a href="category-dress-up.html" class="">Dress-up</a>
+            <a href="category-battle.html" class="">Battle</a>
+            <a href="category-match-3.html" class="">Match-3</a>
+            <a href="category-merge.html" class="">Merge</a>
+            <a href="category-educational.html" class="">Educational</a>
+            <a href="category-mahjong-connect.html" class="">Mahjong & Connect</a>
+            <a href="category-cards.html" class="">Cards</a>
+            <a href="category-sports.html" class="">Sports</a>
+            <a href="category-io.html" class="">.IO</a>
+            <a href="category-art.html" class="">Art</a>
+            <a href="category-bubble-shooter.html" class="">Bubble Shooter</a>
+            <a href="category-quiz.html" class="">Quiz</a>
+            <a href="category-boardgames.html" class="">Boardgames</a>
+            <a href="category-basketball.html" class="">Basketball</a>
+            <a href="category-care.html" class="">Care</a>
+            <a href="category-cooking.html" class="">Cooking</a>
+            <a href="category-football.html" class="">Football</a>
+          </div>
+        </div>
+        <div class="top-nav-dropdown ">
+          <button class="top-nav-dropdown-btn">About ▾</button>
+          <div class="top-nav-dropdown-content">
+            <a href="contact.html" class="">Contact Us</a>
+            <a href="privacy.html" class="">Privacy Policy</a>
+            <a href="terms.html" class="">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Instant Arcade Hub</h1>
+    <p class="subtitle">Play Free Arcade Games Online</p>
+  </header>
+
+    <!-- Dedicated Search Bar Row -->
+  <div class="search-bar-row">
+    <div class="search-bar-row-container">
+      <input type="text" id="searchInput" placeholder="Search for your favorite games..." autocomplete="off">
+      <div id="searchSuggestions" class="search-suggestions"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+            <!-- Card: 2048 Match Balls -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/620.webp" alt="2048 Match Balls Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">2048 Match Balls</h2>
+          <p class="card-description">With super simple rules and addictive gameplay, this logic game offers endless fun while challenging your brain. Merge balls and level up. Each merge increases the value of the balls while also changing their color and size. Be smart and dive into a vibrant world of numbers!</p>
+          <div class="tag-container">
+            <span class="tag">Puzzle</span>
+<span class="tag">Casual</span>
+          </div>
+          <a href="2048-match-balls.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Besties Chinese New Year Celebration -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/621.webp" alt="Besties Chinese New Year Celebration Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Besties Chinese New Year Celebration</h2>
+          <p class="card-description">Besties Chinese New Year Celebration invites you into a joyful world of color, tradition, and friendship as you help best friends prepare for the Lunar New Year. Dress them up in beautiful traditional outfits, elegant modern looks, and festive accessories inspired by Chinese New Year celebrations.</p>
+          <div class="tag-container">
+            <span class="tag">Dress-up</span>
+          </div>
+          <a href="besties-chinese-new-year-celebration.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Alien Wreckage 1 -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/622.webp" alt="Alien Wreckage 1 Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Alien Wreckage 1</h2>
+          <p class="card-description">In "Alien Wreckage - Chapter 1" you are a lone space traveler, who explore the deepspace looking for alien artifacts around the universe. Face alien creatures, collect coins and jewels to spend in the game shops, find all the secrets and unlock new powerups.</p>
+          <div class="tag-container">
+            <span class="tag">Adventure</span>
+<span class="tag">Shooter</span>
+          </div>
+          <a href="alien-wreckage-1.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Ship Parking Game -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/623.webp" alt="Ship Parking Game Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Ship Parking Game</h2>
+          <p class="card-description">Solve colorful passenger seating puzzles on ships in this unique traffic jam puzzle game. Help passengers find their seats based on color patterns while managing the flow of people through parking lot-style challenges. It's not just about parking - you're a traffic director managing passenger jams on the high seas.</p>
+          <div class="tag-container">
+            <span class="tag">Puzzle</span>
+          </div>
+          <a href="ship-parking-game.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Hazel Tangle Rope 3D: Sorting Puzzle -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/624.webp" alt="Hazel Tangle Rope 3D: Sorting Puzzle Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Hazel Tangle Rope 3D: Sorting Puzzle</h2>
+          <p class="card-description">Untangle colorful twisted ropes in this satisfying 3D brain-teaser puzzle game. Strategically select and move rope endpoints to separate tangled knots and sort them by color. Use logical thinking and spatial reasoning to solve increasingly complex rope puzzles and become a tangle master.</p>
+          <div class="tag-container">
+            <span class="tag">Puzzle</span>
+          </div>
+          <a href="hazel-tangle-rope-3d-sorting-puzzle.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Bombardino Crocodilo terror jumpscare -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/625.webp" alt="Bombardino Crocodilo terror jumpscare Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Bombardino Crocodilo terror jumpscare</h2>
+          <p class="card-description">Welcome to Bombardino Crocodilo: Terror Jumpscare, a spine-chilling horror game that will test your nerves, reflexes, and courage. In this twisted nightmare, you take on the role of an unfortunate visitor trapped inside a cursed, abandoned mansion. Your mission? Collect all the creepy dolls scattered across the dark, decrepit corridors and escape before its too late. Sounds simple? Think again.</p>
+          <div class="tag-container">
+            <span class="tag">Adventure</span>
+<span class="tag">Simulation</span>
+          </div>
+          <a href="bombardino-crocodilo-terror-jumpscare.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Eye Art Perfect Makeup Artist -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/626.webp" alt="Eye Art Perfect Makeup Artist Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Eye Art Perfect Makeup Artist</h2>
+          <p class="card-description">Eye Art Perfect Makeup Artist is a very sophisticated makeup game. This game has an eye makeup  theme that is very targeted. This game has 26 levels, which means there are 26 types of eye makeup  for you to choose from. No matter what style of makeup you prefer, you can find one that satisfies  you in this game. Want to know more about this game?</p>
+          <div class="tag-container">
+            <span class="tag">Dress-up</span>
+          </div>
+          <a href="eye-art-perfect-makeup-artist.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Drunk But Not Wasted Knight -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/627.webp" alt="Drunk But Not Wasted Knight Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Drunk But Not Wasted Knight</h2>
+          <p class="card-description">Stumble into a moonlit alley and befriend a tipsy yet oddly wise knight in this comedic medieval visual novel. Banter, make choices, and nudge affection as you chase stories, dodge trouble, and unlock quirky endings.</p>
+          <div class="tag-container">
+            <span class="tag">Adventure</span>
+          </div>
+          <a href="drunk-but-not-wasted-knight.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Ellie's Recipe: Dubai Chocolate Bar -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/628.webp" alt="Ellie's Recipe: Dubai Chocolate Bar Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Ellie's Recipe: Dubai Chocolate Bar</h2>
+          <p class="card-description">Whip up luxury in Ellie’s Recipe: Dubai Chocolate Bar! Help Ellie create rich, decadent chocolate treats in this fun, interactive cooking game. Gather ingredients, prepare molds, make gourmet fillings, and craft elegant chocolate bars with Dubai flair. Unlock stylish outfits for Ellie and enjoy hands-on cooking fun with real kitchen actions. From mixing to decorating, every step is sweet! Play now and become a luxury dessert pro with Ellie!</p>
+          <div class="tag-container">
+            <span class="tag">Dress-up</span>
+          </div>
+          <a href="ellies-recipe-dubai-chocolate-bar.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Toy Assembly 3D -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/629.webp" alt="Toy Assembly 3D Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Toy Assembly 3D</h2>
+          <p class="card-description">Assemble a wide variety of brick buildings and scenes in this classic constructor game. Start as a baby builder and level your way up to increasingly complex construction sets. This relaxing and
+satisfying game is sure to bring you back to the imagination and fun of your childhood!  Find the right piece and simply tap to add it to your build.  Get hands-on fun without the clutter or accidentally stepping on toys.</p>
+          <div class="tag-container">
+            <span class="tag">Strategy</span>
+          </div>
+          <a href="toy-assembly-3d.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Peckshot -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/630.webp" alt="Peckshot Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Peckshot</h2>
+          <p class="card-description">Stop the arrow at the right time and keep hitting the target. If you miss the target, the game ends. You can earn coins depending on the game results, and you can use the coins to get skins.</p>
+          <div class="tag-container">
+            <span class="tag">Casual</span>
+          </div>
+          <a href="peckshot.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Clean House: Clearing trash and dirt -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/631.webp" alt="Clean House: Clearing trash and dirt Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Clean House: Clearing trash and dirt</h2>
+          <p class="card-description">Welcome to an exciting game world where everyone can enjoy the process of cleaning. The further you advance, the more garbage accumulates, and your vacuum cleaner faces a real challenge. But don't despair! Collect all the garbage and take it to the garbage truck, earning money that can be spent on improving your vacuum cleaner.
+
+Clean and declutter your homes to restore them to their original beauty!</p>
+          <div class="tag-container">
+            <span class="tag">Casual</span>
+<span class="tag">Simulation</span>
+          </div>
+          <a href="clean-house-clearing-trash-and-dirt.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Smoke Trail -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/632.webp" alt="Smoke Trail Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Smoke Trail</h2>
+          <p class="card-description">Drift and earn in this fast-paced 2D endless drifting game!
+Master the art of controlled slides across an ever-changing track. Rack up cash by chaining stylish drifts and maintaining momentum—then use your earnings to unlock a growing collection of iconic drift cars, each with its own unique stats and feel. But it’s not just about the money—complete challenges to test your skill, and unlock a special car.
+
+Easy to pick up, hard to master—how far can you go before you crash?</p>
+          <div class="tag-container">
+            <span class="tag">Racing & Driving</span>
+<span class="tag">Casual</span>
+          </div>
+          <a href="smoke-trail.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Classic Labyrinth 3d Maze -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/633.webp" alt="Classic Labyrinth 3d Maze Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Classic Labyrinth 3d Maze</h2>
+          <p class="card-description">Classic Labyrinth 3d - The wooden maze funny game with the steel ball everyone knows comes to your browser! Enjoy this classic marble maze labyrinth.  
+     
+Features:
+- Accurate ball physic simulation
+- Joystick Controler
+- Smooth ball movement
+- Personal highscores
+- 3 Star rating system
+- One coin per 3 Star finished level
+- Realistic sounds
+- Coins to continue, if you fail during the level.</p>
+          <div class="tag-container">
+            <span class="tag">Boardgames</span>
+          </div>
+          <a href="classic-labyrinth-3d-maze.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Dynamons 9 -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/634.webp" alt="Dynamons 9 Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Dynamons 9</h2>
+          <p class="card-description">Embark on a brand new Dynamons adventure in Dynamons 9! This online monster collecting game includes two fresh areas to explore; Halloween world and the bonus cave.
+
+Encounter Tholanyx, Scarykin, Anubolt, Sauryx in frankenstein skin, Zonysus in Dracula skin and many more special Dynamons. Recruit them for your team and beat others in thrilling 1v1 battles with special attacks and power-ups.</p>
+          <div class="tag-container">
+            <span class="tag">Adventure</span>
+          </div>
+          <a href="dynamons-9.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Lulus Fashion World -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/635.webp" alt="Lulus Fashion World Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Lulus Fashion World</h2>
+          <p class="card-description">Welcome to Lulu’s Fashion World. Can you battle to become the top fashion designer? Collect stars, progress through cities and events. Choose from clothes you own from plenty categories. Style outfits your way and save them to use whenever you like. The combinations of clothing and makeup are at your fingertips to experiment and create unique trends that could become the new fashion trend. Experiment with new looks and create a fad. So, are you ready to be the new fashion icon ?</p>
+          <div class="tag-container">
+            <span class="tag">Casual</span>
+<span class="tag">Dress-up</span>
+          </div>
+          <a href="lulus-fashion-world.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: K-Pop Hunters Valentine Style -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/636.webp" alt="K-Pop Hunters Valentine Style Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">K-Pop Hunters Valentine Style</h2>
+          <p class="card-description">K-Pop Hunters Valentine Style brings romance, fashion, and K-pop glamour together in one stylish dress-up experience. Help your favorite K-pop hunters transform their looks for Valentine’s Day with stunning outfits, flawless makeup, and charming accessories.</p>
+          <div class="tag-container">
+            <span class="tag">Dress-up</span>
+          </div>
+          <a href="k-pop-hunters-valentine-style.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Skyscraper to the Sky -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/637.webp" alt="Skyscraper to the Sky Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Skyscraper to the Sky</h2>
+          <p class="card-description">Challenge your skills as an engineer and architect in this  puzzle game. Build the tallest, most stable skyscraper across 30 levels, from small houses to huge buildings.</p>
+          <div class="tag-container">
+            <span class="tag">Agility</span>
+          </div>
+          <a href="skyscraper-to-the-sky.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Pop Puzzle -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/638.webp" alt="Pop Puzzle Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Pop Puzzle</h2>
+          <p class="card-description">Dive into the vibrant world of Pop Puzzle, a colorful block-busting challenge that tests your strategy and quick thinking. Tap on groups of matching blocks to clear the screen and progress through levels filled with satisfying chain reactions. Simple, addictive, and fun for players of all ages.</p>
+          <div class="tag-container">
+            <span class="tag">Puzzle</span>
+<span class="tag">Strategy</span>
+          </div>
+          <a href="pop-puzzle.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card: Toca Avatar My Hospital -->
+      <article class="card">
+        <div class="thumbnail-wrapper">
+          <img src="images/639.webp" alt="Toca Avatar My Hospital Cover" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Toca Avatar My Hospital</h2>
+          <p class="card-description">The hospital in the town has received many patients. Come to the town medical center with doctors to treat the patients! You need to use equipment to examine the patient, determine the cause, and administer treatment. Just choose your favorite role and drag them to different consulting rooms to treat them.</p>
+          <div class="tag-container">
+            <span class="tag">Casual</span>
+<span class="tag">Educational</span>
+          </div>
+          <a href="toca-avatar-my-hospital.html" class="play-btn">Play Now &rarr;</a>
+        </div>
+      </article>
+    </div>
+    <div class="pagination"><a href="index16.html" class="page-link page-arrow">&laquo; Prev</a><a href="index.html" class="page-link">1</a><span class="page-link disabled">...</span><a href="index15.html" class="page-link">15</a><a href="index16.html" class="page-link">16</a><span class="page-link active">17</span><a href="index18.html" class="page-link">18</a><a href="index19.html" class="page-link">19</a><span class="page-link disabled">...</span><a href="index30.html" class="page-link">30</a><a href="index18.html" class="page-link page-arrow">Next &raquo;</a></div>
+  </div>
+
+  <footer>
+      <nav class="categories-nav">
+    <div class="categories-container">
+      <a href="index.html" class="category-link active">All Games</a>
+      <a href="category-io.html" class="category-link ">.IO</a>
+      <a href="category-adventure.html" class="category-link ">Adventure</a>
+      <a href="category-agility.html" class="category-link ">Agility</a>
+      <a href="category-art.html" class="category-link ">Art</a>
+      <a href="category-basketball.html" class="category-link ">Basketball</a>
+      <a href="category-battle.html" class="category-link ">Battle</a>
+      <a href="category-boardgames.html" class="category-link ">Boardgames</a>
+      <a href="category-bubble-shooter.html" class="category-link ">Bubble Shooter</a>
+      <a href="category-cards.html" class="category-link ">Cards</a>
+      <a href="category-care.html" class="category-link ">Care</a>
+      <a href="category-casual.html" class="category-link ">Casual</a>
+      <a href="category-cooking.html" class="category-link ">Cooking</a>
+      <a href="category-dress-up.html" class="category-link ">Dress-up</a>
+      <a href="category-educational.html" class="category-link ">Educational</a>
+      <a href="category-football.html" class="category-link ">Football</a>
+      <a href="category-mahjong-connect.html" class="category-link ">Mahjong & Connect</a>
+      <a href="category-match-3.html" class="category-link ">Match-3</a>
+      <a href="category-merge.html" class="category-link ">Merge</a>
+      <a href="category-puzzle.html" class="category-link ">Puzzle</a>
+      <a href="category-quiz.html" class="category-link ">Quiz</a>
+      <a href="category-racing-driving.html" class="category-link ">Racing & Driving</a>
+      <a href="category-shooter.html" class="category-link ">Shooter</a>
+      <a href="category-simulation.html" class="category-link ">Simulation</a>
+      <a href="category-sports.html" class="category-link ">Sports</a>
+      <a href="category-strategy.html" class="category-link ">Strategy</a>
+    </div>
+  </nav>
+    <p style="margin-top: 15px;">&copy; 2026 Instant Arcade Hub. Deployed on instantarcadehub.github.io.</p>
+    <div class="footer-links" style="margin-top: 15px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; align-items: center;">
+  <a href="contact.html" style="color: var(--text-gray); text-decoration: none; font-size: 0.9rem;">Contact Us</a>
+  <span style="color: rgba(255, 255, 255, 0.15);">|</span>
+  <a href="privacy.html" style="color: var(--text-gray); text-decoration: none; font-size: 0.9rem;">Privacy Policy</a>
+  <span style="color: rgba(255, 255, 255, 0.15);">|</span>
+  <a href="terms.html" style="color: var(--text-gray); text-decoration: none; font-size: 0.9rem;">Terms of Service</a>
+</div>
+
+  </footer>
+
+  <script src="ads-manager.js" defer></script>
+  <script src="search.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const topNavToggle = document.getElementById('topNavToggle');
+      const topNavMenu = document.getElementById('topNavMenu');
+      if (topNavToggle && topNavMenu) {
+        topNavToggle.addEventListener('click', () => {
+          topNavMenu.classList.toggle('open');
+          topNavToggle.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
